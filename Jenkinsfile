@@ -35,7 +35,7 @@ pipeline {
             steps { sh '''. .venv/bin/activate && python manage.py collectstatic --noinput''' }
         }
         stage('Build Docker image') {
-            steps { sh 'docker build -t ${IMAGE_NAME}:${BUILD_NUMBER} -t ${IMAGE_NAME}:latest .' }
+            steps { sh 'docker build -t ${IMAGE_NAME} :${BUILD_NUMBER} -t ${IMAGE_NAME}:latest .' }
         }
 
             stage('push to docker'){
