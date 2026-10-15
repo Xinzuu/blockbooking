@@ -41,8 +41,8 @@ pipeline {
             stage('push to docker'){
                 steps{
                     withCredentials([usernamePassword(
-                        credentialId: 'docker'
-                        usernameVariable: 'DH_USER'
+                        credentialId: 'docker',
+                        usernameVariable: 'DH_USER',
                         passwordVariable: 'DH_TOKEN'
 
                     )]) {
