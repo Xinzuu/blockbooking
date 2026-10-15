@@ -42,7 +42,7 @@ pipeline {
                 steps{
                     withCredentials([usernamePassword(
                         credentialId: 'docker'
-                        usernameVariable: 'DH_USER'
+                        usernameVariable: 'xinzuu'
                         passwordVariable: 'DH_TOKEN'
 
                     )]) {
