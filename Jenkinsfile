@@ -42,12 +42,12 @@ pipeline {
                 steps{
                     withCredentials([usernamePassword(
                         credentialId: 'docker'
-                        usernameVariable: 'xinzuu'
+                        usernameVariable: 'DH_USER'
                         passwordVariable: 'DH_TOKEN'
 
                     )]) {
                         sh '''
-                            echo "$DH_TOKEN" | docker login -u "$dh_user" --password-stdin
+                            echo "$DH_TOKEN" | docker login -u "$DH_USER" --password-stdin
                             docker push ${IMAGE_NAME}:${BUILD_NUMBER}
                             docker push ${IMAGE_NAME}:latest
                         '''
