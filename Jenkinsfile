@@ -4,7 +4,7 @@ pipeline {
         PYTHONUNBUFFERED = '1'
         DJANGO_SETTINGS_MODULE = 'office_booking.settings'
         // Add a Jenkins Secret text credential with this ID.
-        DJANGO_SECRET_KEY = credentials('DJANGO_SECRET_KEY')
+        DJANGO_SECRET_KEY = credentials('django_secret_key')
     }
     stages {
         stage('Checkout') { steps { checkout scm } }
@@ -39,6 +39,8 @@ pipeline {
     post {
         success { echo 'Build and validation completed successfully.' }
         failure { echo 'Pipeline failed. Review the stage logs.' }
-        always { cleanWs() }
+        script {
+            if (env.WORKSPACE) { cleanWs()}
+        }
     }
 }
