@@ -5,6 +5,8 @@ pipeline {
         DJANGO_SETTINGS_MODULE = 'office_booking.settings'
         // Add a Jenkins Secret text credential with this ID.
         DJANGO_SECRET_KEY = credentials('django_secret_key')
+        DOCKERHUB_USER = 'xinzuu'
+        IMAGE_NAME     = "${DOCKERHUB_USER}/office-space-booking "
     }
     stages {
         stage('Checkout') { steps { checkout scm } }
@@ -33,12 +35,35 @@ pipeline {
             steps { sh '''. .venv/bin/activate && python manage.py collectstatic --noinput''' }
         }
         stage('Build Docker image') {
-            steps { sh 'docker build -t office-space-booking:${BUILD_NUMBER} .' }
+            steps { sh 'docker build -t ${IMAGE_NAME}:${BUILD_NUMBER} -T ${IMAGE_NAME}:latest .' }
         }
+
+            stage('push to docker'){
+                steps{
+                    withCredentials([usernamePassword(
+                        credentialId: 'docker'
+                        usernameVariable: 'DH_USER'
+                        passwordVariable: 'DH_TOKEN'
+
+                    )]) {
+                        sh '''
+                            echo "$DH_TOKEN" | docker login -u "$dh_user" --password-stdin
+                            docker push ${IMAGE_NAME}:${BUILD_NUMBER}
+                            docker push ${IMAGE_NAME}:latest
+                        '''
+                    }
+                }
+
+            }
     }
     post {
         success { echo 'Build and validation completed successfully.' }
         failure { echo 'Pipeline failed. Review the stage logs.' }
-        always { cleanWs() }
+        always { 
+            sh 'docker logout || true'
+            cleanWs() }
+        cleanup{
+            sh 'docker rmi ${IMAGE_NAME}:${BUILD_NUMBER} ${IMAGE_NAME}:latest'
+        }
     }
 }
