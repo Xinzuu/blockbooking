@@ -6,7 +6,7 @@ pipeline {
         // Add a Jenkins Secret text credential with this ID.
         DJANGO_SECRET_KEY = credentials('django_secret_key')
         DOCKERHUB_USER = 'xinzuu'
-        IMAGE_NAME     = "${DOCKERHUB_USER}/office-space-booking "
+        IMAGE_NAME     = "xinzuu/office-space-booking"
     }
     stages {
         stage('Checkout') { steps { checkout scm } }
