@@ -35,7 +35,7 @@ pipeline {
             steps { sh '''. .venv/bin/activate && python manage.py collectstatic --noinput''' }
         }
         stage('Build Docker image') {
-            steps { sh 'docker build -t xinzuu/office-space-booking  :10 -t xinzuu/office-space-booking:latest .' }
+            steps { sh 'docker build -t xinzuu/office-space-booking:10 -t xinzuu/office-space-booking:latest .' }
         }
 
             stage('push to docker'){
