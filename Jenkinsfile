@@ -39,8 +39,6 @@ pipeline {
     post {
         success { echo 'Build and validation completed successfully.' }
         failure { echo 'Pipeline failed. Review the stage logs.' }
-        script {
-            if (env.WORKSPACE) { cleanWs()}
-        }
+        always { cleanWs() }
     }
 }
