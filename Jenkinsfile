@@ -63,7 +63,7 @@ pipeline {
             sh 'docker logout || true'
             cleanWs() }
         cleanup{
-            sh 'docker rmi ${IMAGE_NAME}:${BUILD_NUMBER} ${IMAGE_NAME}:latest'
+            sh 'docker rmi ${IMAGE_NAME} :${BUILD_NUMBER} ${IMAGE_NAME} :latest || true'
         }
     }
 }
